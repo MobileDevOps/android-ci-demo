@@ -16,7 +16,7 @@ Thank you for your interest in contributing! Please follow the [code of conduct]
 
 ## Update the build image
 
-The tag of `mobiledevops/android-sdk-image` is in `Dockerfile`, `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `.circleci/config.yml`, `.travis.yml` and `README.md`. Dependabot only updates the `Dockerfile`, so change the other files in the same pull request. The CI fails if the tags differ.
+The tag of `mobiledevops/android-sdk-image` is in `Dockerfile`, `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `.circleci/config.yml` and `README.md`. Dependabot only updates the `Dockerfile`, so change the other files in the same pull request. The CI fails if the tags differ.
 
 Keep `compileSdk` and `buildToolsVersion` in `app/build.gradle.kts` in line with the [packages of the image](https://github.com/MobileDevOps/android-sdk-image/blob/master/packages.txt). Otherwise every build downloads the missing packages.
 

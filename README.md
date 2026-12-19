@@ -14,7 +14,6 @@ Working CI configurations for an Android app, ready to copy into your own projec
 | GitHub Actions | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 | GitLab CI/CD | [.gitlab-ci.yml](.gitlab-ci.yml) ([pipelines](https://gitlab.com/mobiledevops/android-ci-demo/pipelines)) |
 | CircleCI | [.circleci/config.yml](.circleci/config.yml) |
-| Travis CI | [.travis.yml](.travis.yml) |
 | Docker | [Dockerfile](Dockerfile) |
 
 All of them run Android lint, the unit tests and the release build:

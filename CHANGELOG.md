@@ -21,8 +21,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 - `minSdk` 36
 - Gradle Kotlin DSL and version catalog
 - Material 3 theme and edge-to-edge layout
+- CircleCI checks out the code over HTTPS, without a deploy key
 - Docker build runs natively on arm64 machines
 
 ### Removed
 
+- Travis CI configuration
 - IDE settings in `.idea`

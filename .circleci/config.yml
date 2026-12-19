@@ -5,7 +5,15 @@ jobs:
     docker:
       - image: mobiledevops/android-sdk-image:37.0.0
     steps:
-      - checkout
+      # Public repository: clone over HTTPS, so that no deploy key is needed.
+      # Private repositories use the built-in "checkout" step instead.
+      - run:
+          name: Checkout
+          command: |
+            git init -q .
+            git remote add origin "https://github.com/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}.git"
+            git fetch -q --depth 1 origin "$CIRCLE_SHA1"
+            git checkout -q FETCH_HEAD
       - run:
           name: Lint, test and build
           command: ./gradlew lintDebug testDebugUnitTest assembleRelease

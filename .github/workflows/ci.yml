@@ -21,7 +21,7 @@ jobs:
       - name: Compare image tags
         run: |
           tags=$(grep -oE 'mobiledevops/android-sdk-image:[0-9][0-9A-Za-z._-]*' \
-            Dockerfile README.md .github/workflows/ci.yml .gitlab-ci.yml .circleci/config.yml .travis.yml)
+            Dockerfile README.md .github/workflows/ci.yml .gitlab-ci.yml .circleci/config.yml)
           echo "$tags"
           test "$(echo "$tags" | cut -d: -f3 | sort -u | wc -l)" -eq 1
 

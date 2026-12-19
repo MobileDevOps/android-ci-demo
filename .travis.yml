@@ -1,7 +1,0 @@
-language: minimal
-
-services:
-  - docker
-
-script:
-  - docker run --rm -v "$PWD:/home/mobiledevops/app" mobiledevops/android-sdk-image:37.0.0 ./gradlew lintDebug testDebugUnitTest assembleRelease

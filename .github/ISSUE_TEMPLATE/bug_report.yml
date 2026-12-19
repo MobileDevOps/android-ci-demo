@@ -31,7 +31,6 @@ body:
         - GitHub Actions
         - GitLab CI/CD
         - CircleCI
-        - Travis CI
     validations:
       required: true
 
