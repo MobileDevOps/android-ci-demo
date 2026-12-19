@@ -1,10 +1,16 @@
-image: mobiledevops/android-sdk-image:latest
+image: mobiledevops/android-sdk-image:37.0.0
+
 stages:
-    - build
+  - build
 
 release_build:
-    stage: build
-    tags:
-      - shared
-    script:
-        - ./gradlew clean assembleRelease --stacktrace
+  stage: build
+  script:
+    - ./gradlew lintDebug testDebugUnitTest assembleRelease
+  artifacts:
+    when: always
+    paths:
+      - app/build/outputs/apk/release
+      - app/build/reports
+    reports:
+      junit: app/build/test-results/testDebugUnitTest/TEST-*.xml

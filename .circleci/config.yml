@@ -1,10 +1,20 @@
 version: 2.1
+
 jobs:
   build:
-    docker: 
-      - image: mobiledevops/android-sdk-image:30.0.3
+    docker:
+      - image: mobiledevops/android-sdk-image:37.0.0
     steps:
       - checkout
       - run:
-          name: Android Build
-          command: ./gradlew clean assembleRelease
+          name: Lint, test and build
+          command: ./gradlew lintDebug testDebugUnitTest assembleRelease
+      - store_test_results:
+          path: app/build/test-results
+      - store_artifacts:
+          path: app/build/outputs/apk/release
+
+workflows:
+  build:
+    jobs:
+      - build

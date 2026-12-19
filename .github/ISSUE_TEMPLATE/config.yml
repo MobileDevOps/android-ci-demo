@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problem with the Docker image
+    url: https://github.com/MobileDevOps/android-sdk-image/issues
+    about: Report problems with the SDK, JDK or Gradle in the build image there
+  - name: Security vulnerability
+    url: https://github.com/MobileDevOps/android-ci-demo/security/policy
+    about: Report security issues privately

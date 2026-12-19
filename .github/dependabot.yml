@@ -1,0 +1,26 @@
+version: 2
+
+# One weekly PR for all ecosystems
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 1
+
+updates:
+  # Gradle wrapper and gradle/libs.versions.toml
+  - package-ecosystem: "gradle"
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
+
+  # Dockerfile only: copy a new image tag to the CI files and the README as well
+  - package-ecosystem: "docker"
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"

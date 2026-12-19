@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1280" viewBox="0 0 2560 1280" font-family="'DejaVu Sans', Verdana, sans-serif">
+  <!-- Canvas 2560x1280. All content stays inside x 130-2490, y 200-1090. Colors match android-sdk-image. -->
+  <rect width="2560" height="1280" fill="#E3F4FC"/>
+  <rect width="30" height="1280" fill="#007DB5"/>
+
+  <g font-size="112" font-weight="700">
+    <text x="160" y="406" fill="#06304A">Android</text>
+    <text x="160" y="540" fill="#007DB5">CI Demo</text>
+  </g>
+  <g font-size="48">
+    <text x="160" y="690" fill="#06304A">One Android app, built the same way</text>
+    <text x="160" y="752" fill="#06304A">in every CI service.</text>
+    <text x="160" y="836" fill="#4A6B80">Lint, unit tests and release build in Docker</text>
+  </g>
+  <text x="160" y="971" font-size="36" fill="#4A6B80">github.com/MobileDevOps/android-ci-demo</text>
+
+  <!-- Pipeline: three passed stages lead to the app -->
+  <g transform="translate(1550 205)">
+    <path d="M110 150V720M110 435H440" fill="none" stroke="#06304A" stroke-width="16" stroke-linecap="round"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="110" cy="150" r="100" fill="#FF7A59" stroke="none"/>
+      <path d="M66 152l32 32 58-64"/>
+      <circle cx="110" cy="435" r="100" fill="#FFC83D" stroke="none"/>
+      <path d="M66 437l32 32 58-64" stroke="#06304A"/>
+      <circle cx="110" cy="720" r="100" fill="#06304A" stroke="none"/>
+      <path d="M66 722l32 32 58-64"/>
+    </g>
+    <!-- phone -->
+    <rect x="400" y="20" width="430" height="830" rx="60" fill="#06304A"/>
+    <rect x="428" y="48" width="374" height="774" rx="36" fill="#FFFFFF"/>
+    <circle cx="615" cy="88" r="14" fill="#06304A"/>
+    <rect x="428" y="128" width="374" height="86" fill="#009BDB"/>
+    <rect x="462" y="160" width="160" height="22" rx="11" fill="#FFFFFF"/>
+    <circle cx="615" cy="440" r="120" fill="#7AC35A"/>
+    <path d="M560 443l40 40 72-80" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="500" y="620" width="230" height="22" rx="11" fill="#C5DCE8"/>
+    <rect x="540" y="664" width="150" height="22" rx="11" fill="#C5DCE8"/>
+    <rect x="555" y="784" width="120" height="10" rx="5" fill="#06304A"/>
+  </g>
+</svg>

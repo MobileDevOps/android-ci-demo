@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image-version:
+    name: Same image version in all CI files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare image tags
+        run: |
+          tags=$(grep -oE 'mobiledevops/android-sdk-image:[0-9][0-9A-Za-z._-]*' \
+            Dockerfile README.md .github/workflows/ci.yml .gitlab-ci.yml .circleci/config.yml .travis.yml)
+          echo "$tags"
+          test "$(echo "$tags" | cut -d: -f3 | sort -u | wc -l)" -eq 1
+
+  build:
+    runs-on: ubuntu-latest
+    container: mobiledevops/android-sdk-image:37.0.0
+    steps:
+      - uses: actions/checkout@v7
+
+      # Caches the Gradle dependencies and validates the Gradle wrapper
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Lint
+        run: ./gradlew lintDebug
+
+      - name: Test
+        run: ./gradlew testDebugUnitTest
+
+      - name: Build
+        run: ./gradlew assembleRelease
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: app/build/reports
+          if-no-files-found: ignore
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-release-unsigned
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

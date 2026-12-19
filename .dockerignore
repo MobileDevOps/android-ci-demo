@@ -1,8 +1,11 @@
 .git
+.github
 .gradle
 .idea
+.kotlin
 build
 app/build
+docs
 local.properties
 *.iml
 .DS_Store

@@ -1,13 +1,16 @@
+## Description
 
-Short summary ...
+<!-- What does this PR do, and why? -->
 
-### Type of change
+## Type of Change
 
-- [ ] bug fix
-- [ ] new feature
-- [ ] code style / documentation
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Dependency or image update
+- [ ] Documentation update
 
-### What does this implement/fix? Explain your changes.
+## Checklist
 
-...
-
+- [ ] `docker build -t android-ci-demo .` succeeds
+- [ ] The image tag is the same in the Dockerfile, all CI files and the README
+- [ ] `CHANGELOG.md` updated under `[Unreleased]`
